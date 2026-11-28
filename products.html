@@ -1225,13 +1225,21 @@ footer button:focus-visible,
   min-height: 48px !important;
   padding: 0 12px !important;
   border-radius: 99px !important;
+  border: 2px solid var(--ad) !important;
+  background: #FFFFFF !important;
+  color: var(--ad) !important;
   font: 700 0.90rem var(--fb) !important;
   letter-spacing: 0.02em !important;
   box-sizing: border-box !important;
+  cursor: pointer !important;
   transition: all 0.25s var(--sp) !important;
 }
 .bt2 button[aria-selected=true] {
+  background: var(--ad) !important;
+  color: #FFFFFF !important;
+  border-color: var(--ad) !important;
   transform: translateY(-2px) !important;
+  box-shadow: 0 4px 14px rgba(138, 84, 5, 0.25) !important;
 }
 @media (max-width: 900px) {
   .gm { grid-template-columns: 1fr !important; }

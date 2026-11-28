@@ -291,6 +291,12 @@
 
           <!-- Right Column: Glass Demo Booking Form -->
           <div class="glass-form-card" id="demo-card">
+            <div class="nm-back-bar" style="margin-bottom: 20px;">
+              <button type="button" class="nm-back-link" onclick="if(window.history.length > 1){window.history.back();}else{window.location.href='index.html';}" aria-label="Go back">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                <span>Back to Home</span>
+              </button>
+            </div>
             <!-- Form View -->
             <div id="demo-form-view">
               <span class="ey" style="color:var(--aq);">REQUEST A DEMO</span>
