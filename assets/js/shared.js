@@ -118,12 +118,9 @@
 
       trigger.addEventListener('click', (e) => {
         if (window.innerWidth <= 960) {
-          const href = trigger.getAttribute('href');
-          if (!href || href === '#' || href === '#overview' || href.startsWith('javascript:')) {
-            e.preventDefault();
-            const isOpen = dd.classList.toggle('open');
-            toggle.setAttribute('aria-expanded', String(isOpen));
-          }
+          e.preventDefault();
+          const isOpen = dd.classList.toggle('open');
+          toggle.setAttribute('aria-expanded', String(isOpen));
         }
       });
 
