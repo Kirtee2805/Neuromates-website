@@ -971,6 +971,268 @@ footer button:focus-visible,
 @keyframes in{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}@keyframes float{50%{transform:translateY(-10px)}}@keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:900px){.p-hero{grid-template-columns:1fr;padding-top:104px}.p-art{justify-self:center;max-width:400px}.bub span{opacity:1;transform:translate(-50%,0);font-size:.66rem}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.bub{opacity:1}}
+
+/* Ultra-crisp High-DPI Smartphone Alert Mockup */
+.wa-phone-mockup {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wa-phone-bezel {
+  background: #112327;
+  border-radius: 40px;
+  padding: 10px;
+  box-shadow: 0 24px 60px rgba(14, 59, 67, 0.22), 0 0 0 2px rgba(255,255,255,0.08);
+  position: relative;
+}
+.wa-phone-island {
+  width: 90px;
+  height: 20px;
+  background: #000;
+  border-radius: 20px;
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+.wa-phone-screen {
+  background: #EFEAE2;
+  background-image: radial-gradient(#D5CEBE 0.75px, transparent 0.75px);
+  background-size: 14px 14px;
+  border-radius: 32px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 480px;
+  position: relative;
+}
+.wa-status-bar {
+  height: 34px;
+  padding: 8px 18px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #111;
+  background: transparent;
+  z-index: 5;
+}
+.wa-status-icons {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.wa-header {
+  background: #005E54;
+  color: #FFFFFF;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+}
+.wa-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #0B7A7C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.wa-contact-info {
+  flex: 1;
+  min-width: 0;
+}
+.wa-contact-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.2;
+}
+.wa-contact-status {
+  font-size: 0.68rem;
+  opacity: 0.88;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.wa-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #25D366;
+  display: inline-block;
+}
+.wa-body {
+  flex: 1;
+  padding: 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: hidden;
+}
+.wa-date-pill {
+  align-self: center;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #555;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+}
+.wa-msg {
+  border-radius: 12px;
+  padding: 10px 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  animation: pop 0.4s ease-out;
+}
+.wa-alert-card {
+  background: #3B5753;
+  color: #FFFFFF;
+  border-left: 4px solid #FF5A5F;
+}
+.wa-alert-title {
+  color: #FFAEAE;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.wa-safe-card {
+  background: #34524D;
+  color: #FFFFFF;
+  border-left: 4px solid #25D366;
+}
+.wa-safe-title {
+  color: #92E8B8;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.wa-msg-text {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  margin: 0;
+  color: rgba(255,255,255,0.92);
+}
+.wa-msg-text strong {
+  color: #FFFFFF;
+}
+.wa-input-bar {
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #F0F2F5;
+}
+.wa-input-field {
+  flex: 1;
+  background: #FFFFFF;
+  height: 32px;
+  border-radius: 20px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #999;
+}
+.wa-input-icons {
+  display: flex;
+  gap: 6px;
+  color: #777;
+}
+.wa-mic-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #00A884;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+
+@media(max-width:900px){
+  .pin {
+    height: auto !important;
+    min-height: auto !important;
+    position: static !important;
+  }
+  .pin > div {
+    position: static !important;
+    height: auto !important;
+    min-height: auto !important;
+    padding: 40px 0 32px !important;
+    display: block !important;
+  }
+  .pin .dots {
+    display: flex !important;
+    gap: 8px !important;
+    overflow-x: auto !important;
+    padding-bottom: 6px !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  .pin .dots span {
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+    padding: 8px 16px !important;
+    font-size: 0.8rem !important;
+  }
+  .pin .cp2 {
+    min-height: 100px !important;
+    margin-top: 14px !important;
+  }
+  .pin canvas {
+    height: 200px !important;
+  }
+}
+
+
+/* Uniform Paralysis Capsule Sizing */
+.bt2 {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  margin-bottom: 20px !important;
+}
+.bt2 button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  white-space: nowrap !important;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0 22px !important;
+  border-radius: 99px !important;
+  font: 700 0.92rem var(--fb) !important;
+  letter-spacing: 0.02em !important;
+  box-sizing: border-box !important;
+}
+@media(max-width:900px){
+  .bt2 button {
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 16px !important;
+    font-size: 0.84rem !important;
+  }
+}
+
 </style>
 <style>
 body[data-v=overview]{--a:#0B7A7C;--ad:#0B6F6F;--a2:#2BB58A;--t:#E3F5F1}
@@ -1061,7 +1323,72 @@ h1.wp{clip-path:none;opacity:1;transition:opacity .6s var(--e)}h1.wp.go{clip-pat
 <div class="w" style="margin-top:56px"><figure class="fm r" style="margin:0"><img data-k="p_detail" alt="Wearable detail: status light, compact casing, adjustable strap and back-of-hand placement"></figure></div></section>
 <section class="sec t z" id="p-demo"><div class="w"><p class="ey r">EMERGENCY RESPONSE</p><h2 class="r">When something is wrong, the family knows.</h2><p class="r" style="margin:18px 0 32px;max-width:40em">When abnormal activity is detected, a WhatsApp alert can be sent to the family and an emergency siren can be activated through the speaker. The patient can also raise an alert with a manual emergency switch. The system continues checking the patient’s condition. When the condition returns to normal, a recovery/safe confirmation can be sent and monitoring resumes.</p>
 <div class="dm r"><span class="il">ILLUSTRATION, NOT REAL PATIENT DATA</span><canvas id="fc" height="230" aria-label="Movement signal illustration"></canvas><div class="stps" id="fsp" aria-live="polite"><span>1 Normal movement</span><span class="al">2 Abnormal movement detected</span><span class="al">3 Alert sent to family, siren activated</span><span>4 Condition returns to normal</span><span>5 Safe confirmation sent, monitoring resumes</span></div><div class="bt"><button class="btn" id="fb">Simulate a fall</button></div></div></div></section>
-<section class="sec z"><div class="w two" style="align-items:center;margin-bottom:64px"><figure class="fm r" style="margin:0;max-width:340px;justify-self:center"><img data-k="p_phone" alt="Family phone showing an emergency alert and a normal-state confirmation message"><figcaption>ALERT EXAMPLE · ILLUSTRATION</figcaption></figure><div class="r"><p class="ey">ALERT AND RECOVERY</p><h2>The family is told, then told it is safe.</h2><p style="margin-top:18px">A WhatsApp alert can be sent to the family when abnormal activity is detected. When the condition returns to normal, a recovery/safe confirmation can be sent and monitoring resumes.</p></div></div><div class="w two"><div class="r"><p class="ey">INTERACTIVE REHABILITATION</p><h2>Rehabilitation that feels like play.</h2><p style="margin-top:18px">Interactive exercises can use facial expressions, hand movement, finger movement, leg movement and joint movement. The patient performs condition-appropriate exercises and movement activities through an interactive experience.</p><div class="bt"><a class="btn" href="#paralysis-care">Explore interactive rehabilitation →</a></div></div><figure class="fm r" style="margin:0"><img data-k="pa_leg" alt="Man doing a leg exercise with electrodes while following a game on screen"></figure></div></section>
+<section class="sec z"><div class="w two" style="align-items:center;margin-bottom:64px"><figure class="fm r" style="margin:0;max-width:340px;justify-self:center">
+<div class="wa-phone-mockup" role="img" aria-label="Smartphone illustration showing Neuro Mates emergency WhatsApp alert and normal-state confirmation">
+  <div class="wa-phone-bezel">
+    <div class="wa-phone-island"></div>
+    <div class="wa-phone-screen">
+      <!-- Status Bar -->
+      <div class="wa-status-bar">
+        <span>2:28</span>
+        <div class="wa-status-icons">
+          <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor"><path d="M1 9h2V7H1v2zm3 0h2V5H4v4zm3 0h2V3H7v6zm3 0h2V1h-2v8z"/></svg>
+          <span style="font-size:10px;font-weight:700">4G</span>
+          <svg width="18" height="10" viewBox="0 0 18 10" fill="currentColor"><rect x="1" y="1" width="13" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.5" width="8" height="5" rx="1"/><path d="M16 3.5v3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <!-- WhatsApp Header -->
+      <div class="wa-header">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13l-5-5 5-5"/></svg>
+        <div class="wa-avatar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 2a10 10 0 0 0-7.7 16.4L3 22l3.8-1.2A10 10 0 1 0 12 2z"/></svg>
+        </div>
+        <div class="wa-contact-info">
+          <div class="wa-contact-name">Neuro Mates Alert System</div>
+          <div class="wa-contact-status"><span class="wa-live-dot"></span>Live</div>
+        </div>
+        <div class="wa-header-actions">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+        </div>
+      </div>
+      <!-- WhatsApp Messages Body -->
+      <div class="wa-body">
+        <div class="wa-date-pill"><span>Today</span></div>
+        <!-- Alert Card -->
+        <div class="wa-msg wa-alert-card">
+          <div class="wa-msg-title wa-alert-title">
+            <span class="wa-msg-icon">🚨</span>
+            <b>EMERGENCY ALERT &bull; 10:14 AM</b>
+          </div>
+          <p class="wa-msg-text">Abnormal hand tremor or possible fall detected for <strong>Alexander Thorne</strong>. Siren activated. Checking on status. Caretaker notified.</p>
+        </div>
+        <!-- Safe Card -->
+        <div class="wa-msg wa-safe-card">
+          <div class="wa-msg-title wa-safe-title">
+            <span class="wa-msg-icon">✅</span>
+            <b>NORMAL-STATE CONFIRMATION &bull; 10:19 AM</b>
+          </div>
+          <p class="wa-msg-text">Movement patterns have returned to normal monitored range. Patient is stable.</p>
+        </div>
+      </div>
+      <!-- Bottom Input Bar -->
+      <div class="wa-input-bar">
+        <div class="wa-input-field">
+          <span>Message</span>
+          <div class="wa-input-icons">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.4 12.6l-9 9a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          </div>
+        </div>
+        <div class="wa-mic-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<figcaption style="margin-top:10px">ALERT EXAMPLE · ILLUSTRATION</figcaption>
+</figure><div class="r"><p class="ey">ALERT AND RECOVERY</p><h2>The family is told, then told it is safe.</h2><p style="margin-top:18px">A WhatsApp alert can be sent to the family when abnormal activity is detected. When the condition returns to normal, a recovery/safe confirmation can be sent and monitoring resumes.</p></div></div><div class="w two"><div class="r"><p class="ey">INTERACTIVE REHABILITATION</p><h2>Rehabilitation that feels like play.</h2><p style="margin-top:18px">Interactive exercises can use facial expressions, hand movement, finger movement, leg movement and joint movement. The patient performs condition-appropriate exercises and movement activities through an interactive experience.</p><div class="bt"><a class="btn" href="#paralysis-care">Explore interactive rehabilitation →</a></div></div><figure class="fm r" style="margin:0"><img data-k="pa_leg" alt="Man doing a leg exercise with electrodes while following a game on screen"></figure></div></section>
 <section class="sec t z"><div class="w"><p class="ey r">WHO SEES WHAT</p><h2 class="r">Four portals, one product.</h2><div class="rt r" data-p="p"></div><p class="r" style="margin-top:36px"><b>Technology:</b> Motion sensing, movement monitoring, AI and machine-learning analysis, IoT communication and a connected care platform.</p><div class="fr r" data-f="Sense,Analyze,Alert,Recover,Exercise"></div></div></section>
 <section class="sec z"><div class="w"><a class="nxt r" href="#alzheimers-care"><div><span>NEXT PRODUCT</span><br><b>Alzheimer’s Care →</b></div></a></div></section>
 <section class="cta z" data-cta></section></div>
@@ -1071,7 +1398,13 @@ h1.wp{clip-path:none;opacity:1;transition:opacity .6s var(--e)}h1.wp.go{clip-pat
 <header class="ph"><div class="w hg"><div><p class="crumb"><a href="#overview">PRODUCTS</a> / ALZHEIMER’S CARE</p><p class="ey">ALZHEIMER’S CARE</p><h1 class="hl" data-h="blur">Supporting memory, routine and patient safety.</h1><p class="bl" style="margin-top:20px">Neuro Mates Alzheimer’s Care combines daily activity tracking, personalised memory-recall activities, medication support and location-based safety monitoring to support patients and their families.</p><div class="bt"><a class="btn" href="register-demo.html">Register for a demo →</a><a class="b2" href="#a-day">See how it works ↓</a></div></div>
 <div class="tilt"><figure class="fm" style="margin:0"><img data-k="a_dash" alt="Alzheimer’s care dashboard on laptop and phone showing location, activities and memory recall" fetchpriority="high"></figure></div></div></header>
 <section class="sec z" id="a-day"><div class="w"><p class="ey r">DAILY ACTIVITY RECORDING</p><h2 class="r">A clear view of the daily routine.</h2><p class="r" style="margin-top:18px;max-width:40em">Patients can record daily activities from 8 AM to 10 PM at two-hour intervals, creating a structured view of their daily routine.</p>
-<div class="tl r" id="tl"><div style="--i:0">8 AM<em>Breakfast</em></div><div style="--i:1">10 AM<em>Medicine</em></div><div style="--i:2">12 PM</div><div style="--i:3">2 PM<em>Walking</em></div><div style="--i:4">4 PM</div><div style="--i:5">6 PM</div><div style="--i:6">8 PM</div><div style="--i:7">10 PM</div></div><p class="r" style="margin-top:10px;font-size:.9rem">Examples: Breakfast · Medicine · Walking</p></div></section>
+<div class="tl r" id="tl">
+  <div style="--i:0">8 AM<em>Breakfast</em></div>
+  <div style="--i:1">12 PM<em>Lunch & Medicine</em></div>
+  <div style="--i:2">4 PM<em>Walking Exercise</em></div>
+  <div style="--i:3">8 PM<em>Dinner & Rest</em></div>
+</div>
+<p class="r" style="margin-top:14px;font-size:.9rem;color:var(--mu)">4 structured daily routine checkpoints: Breakfast &bull; Lunch & Medicine &bull; Walking Exercise &bull; Dinner & Rest</p></div></section>
 <section class="sec t z"><div class="w two"><div class="cardx r"><h3>Memory recall</h3><p>The system can use recorded activities to create related memory-recall questions for the following day.</p></div><div class="cardx r"><h3>Personalised memories</h3><p>Family members can upload photographs of loved ones, friends or relatives. The system can use these photographs to create personalised memory questions.</p><div class="ppl-cluster" aria-label="Personalised memory contacts">
   <div class="ppl-item">
     <div class="ppl-avatar-wrap">
@@ -1456,6 +1789,53 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href="#"]');if
     document.addEventListener('DOMContentLoaded', initMobileMenu);
   } else {
     initMobileMenu();
+  }
+})();
+
+
+/* Interactive Epilepsy Step Tabs for Mobile & Desktop */
+(function(){
+  function setupEpilepsySteps(){
+    const dots = document.querySelectorAll('#ed span');
+    if (!dots.length) return;
+    dots.forEach((dot, idx) => {
+      dot.style.cursor = 'pointer';
+      dot.setAttribute('role', 'button');
+      dot.setAttribute('tabindex', '0');
+      dot.onclick = () => {
+        epStep = idx;
+        if (typeof es !== 'undefined') es = -1; // trigger update
+        dots.forEach((d, i) => d.classList.toggle('on', i <= idx));
+        const eh = document.getElementById('eh');
+        const ep = document.getElementById('ep');
+        if (eh && ep && typeof ES !== 'undefined' && ES[idx]) {
+          eh.textContent = ES[idx][0];
+          ep.textContent = ES[idx][1];
+        }
+        const a = document.getElementById('ea');
+        if (a) {
+          a.classList.toggle('on', idx === 2 || idx === 4);
+          a.classList.toggle('okc', idx === 4);
+          const eas = document.getElementById('eas');
+          const eat = document.getElementById('eat');
+          if (eas && eat) {
+            eas.textContent = idx === 4 ? 'NORMAL-STATE CONFIRMATION' : 'EMERGENCY ALERT';
+            eat.textContent = idx === 4 ? 'The patient is in a normal state. Monitoring has resumed.' : 'Abnormal EEG activity detected. Alert sent to caretaker.';
+          }
+        }
+      };
+      dot.onkeydown = (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          dot.click();
+        }
+      };
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupEpilepsySteps);
+  } else {
+    setupEpilepsySteps();
   }
 })();
 

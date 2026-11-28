@@ -210,9 +210,11 @@
 
   // 5. Shared Navbar Generator / Normalizer (if markup needs standardizing)
   window.NeuroShared = {
+    initNav: function() { setTimeout(initNav, 0); },
     root,
     isReducedMotion,
     getNavHTML: function (activeGroup = '') {
+      setTimeout(initNav, 10);
       return `
         <a class="lg" href="${root}index.html" aria-label="Neuro Mates Home">
           <img src="${root}assets/images/logo.png" alt="Neuro Mates">

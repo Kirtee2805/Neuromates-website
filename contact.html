@@ -244,7 +244,35 @@
         font-size: 0.86rem;
       }
     }
-  </style>
+  
+.nm-back-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 24px;
+}
+.nm-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 99px;
+  background: rgba(11, 122, 124, 0.08);
+  border: 1px solid rgba(11, 122, 124, 0.2);
+  color: #0B7A7C;
+  font-family: var(--font-body, Figtree, sans-serif);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.nm-back-link:hover, .nm-back-link:focus-visible {
+  background: #0B7A7C;
+  color: #FFFFFF;
+  transform: translateX(-3px);
+}
+
+</style>
 </head>
 <body>
   <div id="care"></div>
@@ -448,6 +476,7 @@
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('nav').innerHTML = window.NeuroShared.getNavHTML('contact');
+      if (window.NeuroShared.initNav) window.NeuroShared.initNav();
       document.getElementById('global-cta').innerHTML = window.NeuroShared.getCTAHTML();
       document.getElementById('global-footer').innerHTML = window.NeuroShared.getFooterHTML();
 
