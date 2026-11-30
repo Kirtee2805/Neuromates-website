@@ -898,576 +898,369 @@ function requestHomeScroll(){
     homeScrTicking=true;
   }
 }
-addEventListener('scroll',requestHomeScroll,{passive:true});onS();/* 3D: Cloud of Teal & Coral Mist -> Spiral Galaxy -> Thinking Brain (Interactive Living Interface) */
+addEventListener('scroll',requestHomeScroll,{passive:true});onS();/* 3D: Pink Glowing Human Brain Animation covering hero background */
 (()=>{
-  if (!window.THREE) return;
+  if(!window.THREE) return;
   try {
-    const T = THREE, canvas = $('#gl');
-    if (!canvas) return;
+    const T = THREE, c = $('#gl');
+    if(!c) return;
 
-    const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const Rn = new T.WebGLRenderer({ canvas: c, alpha: true, antialias: true, powerPreference: 'high-performance' });
+    Rn.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 
-    const scene = new T.Scene();
-    const camera = new T.PerspectiveCamera(44, innerWidth / innerHeight, 0.1, 50);
-    camera.position.set(0, 0, 7.5);
+    const sc = new T.Scene();
+    const cam = new T.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 50);
+    cam.position.z = 7.0;
 
-    const worldGroup = new T.Group();
-    scene.add(worldGroup);
+    const root = new T.Group();
+    sc.add(root);
 
-    // Glowing Teal & Coral Mist Sprite Texture
-    function createMistTexture() {
+    // Glowing pink radial sprite texture for neurons
+    function makeGlowSprite() {
       const cv = document.createElement('canvas');
       cv.width = 64; cv.height = 64;
       const ctx = cv.getContext('2d');
-      const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-      grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-      grad.addColorStop(0.2, 'rgba(0, 229, 255, 0.95)'); // electric teal core
-      grad.addColorStop(0.55, 'rgba(255, 107, 107, 0.65)'); // vibrant coral body
-      grad.addColorStop(0.85, 'rgba(11, 122, 124, 0.25)'); // deep teal mist edge
-      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = grad;
+      const g = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      g.addColorStop(0, 'rgba(255, 255, 255, 1)');
+      g.addColorStop(0.2, 'rgba(255, 215, 225, 0.95)');
+      g.addColorStop(0.5, 'rgba(244, 114, 182, 0.55)');
+      g.addColorStop(0.8, 'rgba(251, 113, 133, 0.2)');
+      g.addColorStop(1, 'rgba(244, 114, 182, 0)');
+      ctx.fillStyle = g;
       ctx.fillRect(0, 0, 64, 64);
       return new T.CanvasTexture(cv);
     }
-    const mistTexture = createMistTexture();
+    const glowTex = makeGlowSprite();
 
-    const NODE_COUNT = 2800;
-    const posCurrent = new Float32Array(NODE_COUNT * 3);
+    // 1. Generate Anatomical Brain Geometry (Left & Right Hemispheres)
+    const brainGroup = new T.Group();
+    root.add(brainGroup);
+
+    const NODE_COUNT = 2100;
+    const positions = new Float32Array(NODE_COUNT * 3);
     const colors = new Float32Array(NODE_COUNT * 3);
-    const sizes = new Float32Array(NODE_COUNT);
+    const baseCoords = [];
 
-    // Morph target coordinate arrays
-    const orbCoords = [];
-    const galaxyCoords = [];
-    const brainCoords = [];
+    // Pink Color Palette
+    const cWhite = new T.Color('#FFFFFF');
+    const cLightPink = new T.Color('#FFB6C1'); // light pink
+    const cBlush = new T.Color('#FDA4AF');     // soft blush pink
+    const cRose = new T.Color('#F472B6');      // vibrant rose pink
+    const cDeepPink = new T.Color('#FB7185');  // deep pink
+    const cVioletPink = new T.Color('#E879F9');// soft violet-pink sulci
 
-    // Color definitions
-    const colTealBright = new T.Color('#00E5FF');
-    const colTealDeep = new T.Color('#0B7A7C');
-    const colTealMint = new T.Color('#2BB58A');
-    const colCoralHot = new T.Color('#FF4081');
-    const colCoralVibrant = new T.Color('#FF6B6B');
-    const colCoralWarm = new T.Color('#FFA07A');
-    const colWhite = new T.Color('#FFFFFF');
+    for(let i = 0; i < NODE_COUNT; i++) {
+      const side = (i % 2 === 0) ? -1.0 : 1.0;
+      const u = Math.floor(i / 2) / (NODE_COUNT / 2);
+      const theta = Math.acos(Math.max(-1.0, Math.min(1.0, 1.0 - 2.0 * u)));
+      const phi = Math.sqrt((NODE_COUNT / 2) * Math.PI) * theta;
 
-    // 1. Generate Target 1: Breathing Orb of Mist
-    for (let i = 0; i < NODE_COUNT; i++) {
-      const u = Math.random();
-      const v = Math.random();
-      const theta = u * Math.PI * 2;
-      const phi = Math.acos(2 * v - 1);
-      // Volumetric distribution with organic density
-      const r = 1.35 * Math.cbrt(Math.random());
+      const sinTheta = Math.sin(theta);
+      const cosPhi = Math.abs(Math.cos(phi));
 
-      // Organic cloud noise
-      const turb = Math.sin(theta * 3.0 + phi * 2.0) * 0.12 + Math.cos(phi * 4.0) * 0.08;
-      const ox = (r + turb) * Math.sin(phi) * Math.cos(theta);
-      const oy = (r + turb) * Math.sin(phi) * Math.sin(theta);
-      const oz = (r + turb) * Math.cos(phi);
-      orbCoords.push({ x: ox, y: oy, z: oz });
-    }
+      // Anatomical proportions: X = width, Y = height, Z = length
+      let rx = 0.12 + 0.88 * sinTheta * cosPhi;
+      let ry = Math.cos(theta) * 0.95;
+      let rz = sinTheta * Math.sin(phi) * 1.35;
 
-    // 2. Generate Target 2: Spiral Galaxy
-    for (let i = 0; i < NODE_COUNT; i++) {
-      const arm = i % 4; // 4 spiral arms
-      const armAngleOffset = (arm * Math.PI) / 2;
-      const distFraction = Math.pow(Math.random(), 1.25);
-      const theta = distFraction * 3.6 * Math.PI;
-      const r = 0.25 + 0.38 * Math.pow(theta, 1.18);
+      let x = side * rx;
+      let y = ry;
+      let z = rz;
 
-      const spread = (Math.random() - 0.5) * (0.35 + distFraction * 0.45);
-      const gx = r * Math.cos(theta + armAngleOffset) + spread;
-      const gz = r * Math.sin(theta + armAngleOffset) + spread;
-      const gy = (Math.random() - 0.5) * (0.42 * Math.exp(-r * 0.35)) + Math.sin(r * 2.0) * 0.12;
-      galaxyCoords.push({ x: gx, y: gy, z: gz, arm });
-    }
-
-    // 3. Generate Target 3: Thinking Human Brain
-    for (let i = 0; i < NODE_COUNT; i++) {
-      const side = (i % 2 === 0) ? -1 : 1;
-      const section = Math.random();
-      let bx, by, bz;
-
-      if (section < 0.78) {
-        // Cerebral Hemispheres (Frontal, Parietal, Occipital, Temporal Lobes)
-        const u = Math.random();
-        const v = Math.random();
-        const theta = u * Math.PI;
-        const phi = v * Math.PI;
-
-        let ex = 0.94 * Math.sin(theta) * Math.sin(phi);
-        let ey = 0.98 * Math.cos(theta);
-        let ez = 1.38 * Math.sin(theta) * Math.cos(phi);
-
-        if (ez > 0.2) {
-          ex *= (1.0 + 0.12 * Math.sin((ez - 0.2) * 1.5));
-          ey *= (1.0 + 0.08 * (ez - 0.2));
-        }
-        if (ez < -0.3) {
-          ex *= (1.0 + 0.22 * (ez + 0.3));
-          ey *= (1.0 + 0.15 * (ez + 0.3));
-        }
-        if (ey < 0.1 && Math.abs(ez) < 0.6) {
-          ex *= 1.25;
-          ey *= 0.92;
-        }
-
-        // Cortical Gyri & Sulci folds
-        const gyri = 
-          Math.sin(ex * 9.0 + ez * 4.0) * Math.cos(ey * 8.0) * 0.075 +
-          Math.sin(ey * 11.0 + ex * 6.0) * Math.cos(ez * 10.0) * 0.055 +
-          Math.sin(ez * 13.0) * Math.cos(ex * 12.0) * 0.035;
-
-        const fissureOffset = 0.14;
-        let fissureDepth = 0;
-        if (Math.abs(ex) < 0.35) {
-          fissureDepth = (0.35 - Math.abs(ex)) * 0.32;
-        }
-
-        bx = side * (Math.abs(ex) + fissureOffset) + (ex / (Math.abs(ex) || 1)) * (gyri - fissureDepth);
-        by = ey + gyri - fissureDepth * 0.4;
-        bz = ez + gyri;
-
-      } else if (section < 0.93) {
-        // Cerebellum
-        const u = Math.random();
-        const v = Math.random();
-        const th = u * Math.PI * 2;
-        const ph = (v - 0.5) * Math.PI;
-
-        const crx = 0.48 * Math.cos(th) * Math.cos(ph);
-        const cry = 0.35 * Math.sin(ph);
-        const crz = 0.45 * Math.sin(th) * Math.cos(ph);
-        const folia = Math.sin(cry * 24.0) * 0.025;
-
-        bx = side * (Math.abs(crx) + 0.18) + folia;
-        by = cry - 0.65 + folia;
-        bz = crz - 0.72;
-
-      } else {
-        // Brainstem
-        const t = Math.random();
-        const rad = 0.16 * (1.0 - t * 0.35);
-        const ang = Math.random() * Math.PI * 2;
-
-        bx = rad * Math.cos(ang);
-        by = -0.5 - t * 0.75;
-        bz = -0.15 - t * 0.2 + rad * Math.sin(ang);
+      // Anatomic lobes tuning
+      if (y < -0.1 && z < -0.2) {
+        // Cerebellum & brainstem
+        x *= 0.72; y -= 0.14; z *= 0.86;
+      } else if (y < 0.05 && Math.abs(z) < 0.45) {
+        // Temporal lobes
+        x *= 1.18; y *= 0.95;
+      } else if (z > 0.35) {
+        // Frontal lobe
+        y *= 1.06; x *= 0.97;
       }
 
-      brainCoords.push({ x: bx, y: by, z: bz, side });
+      // Cortical gyri and sulci folds
+      const fold = (
+        Math.sin(x * 8.5) * Math.cos(y * 7.5) * 0.055 +
+        Math.sin(y * 11.0) * Math.cos(z * 9.5) * 0.045 +
+        Math.sin(z * 13.0 + x * 6.0) * 0.035
+      );
 
-      // Vibrant Teal and Coral Palette distribution
-      const c = new T.Color();
-      const randColor = Math.random();
-      if (randColor < 0.12) {
-        c.copy(colWhite); // active synapsing sparks
-      } else if (randColor < 0.55) {
-        // Teal spectrum
-        const ratio = Math.random();
-        c.lerpColors(colTealBright, ratio < 0.5 ? colTealMint : colTealDeep, ratio);
-      } else {
-        // Coral spectrum
-        const ratio = Math.random();
-        c.lerpColors(colCoralHot, ratio < 0.5 ? colCoralVibrant : colCoralWarm, ratio);
+      // Deepen interhemispheric fissure
+      let pull = 0;
+      if (Math.abs(x) < 0.22) {
+        pull = (0.22 - Math.abs(x)) * 0.28;
       }
 
-      colors[i * 3] = c.r;
-      colors[i * 3 + 1] = c.g;
-      colors[i * 3 + 2] = c.b;
+      const mag = Math.hypot(x, y, z) || 1;
+      x += (x / mag) * (fold - pull);
+      y += (y / mag) * (fold - pull);
+      z += (z / mag) * (fold - pull);
 
-      // Initial positions start at orb
-      posCurrent[i * 3] = orbCoords[i].x;
-      posCurrent[i * 3 + 1] = orbCoords[i].y;
-      posCurrent[i * 3 + 2] = orbCoords[i].z;
+      positions[i * 3] = x;
+      positions[i * 3 + 1] = y;
+      positions[i * 3 + 2] = z;
+      baseCoords.push({ x, y, z, side });
+
+      // Color mapping: light pink hues with bright synaptic highlights
+      const normY = (y + 1.1) / 2.2;
+      const col = new T.Color();
+      if (Math.random() < 0.12) {
+        col.copy(cWhite); // firing synapse highlight
+      } else if (normY > 0.7) {
+        col.lerpColors(cLightPink, cBlush, Math.random());
+      } else if (normY > 0.35) {
+        col.lerpColors(cBlush, cRose, Math.random());
+      } else {
+        col.lerpColors(cRose, cDeepPink, Math.random());
+      }
+      if (Math.abs(x) < 0.25) {
+        col.lerp(cVioletPink, 0.4); // fissure depth
+      }
+
+      colors[i * 3] = col.r;
+      colors[i * 3 + 1] = col.g;
+      colors[i * 3 + 2] = col.b;
     }
 
-    const particleGeometry = new T.BufferGeometry();
-    particleGeometry.setAttribute('position', new T.BufferAttribute(posCurrent, 3));
-    particleGeometry.setAttribute('color', new T.BufferAttribute(colors, 3));
+    const nodeGeometry = new T.BufferGeometry();
+    nodeGeometry.setAttribute('position', new T.BufferAttribute(positions, 3));
+    nodeGeometry.setAttribute('color', new T.BufferAttribute(colors, 3));
 
-    const particleMaterial = new T.PointsMaterial({
-      size: 0.20,
-      map: mistTexture,
+    const nodeMaterial = new T.PointsMaterial({
+      size: 0.14,
+      map: glowTex,
       vertexColors: true,
       transparent: true,
-      opacity: 0.95,
+      opacity: 0.92,
       blending: T.AdditiveBlending,
       depthWrite: false
     });
 
-    const particles = new T.Points(particleGeometry, particleMaterial);
-    worldGroup.add(particles);
+    const nodePoints = new T.Points(nodeGeometry, nodeMaterial);
+    brainGroup.add(nodePoints);
 
-    // Connectome axon lines (visible predominantly in brain stage)
-    const MAX_EDGES = 1100;
-    const edgeIndices = [];
-    const edgeList = [];
-    for (let i = 0; i < NODE_COUNT && edgeList.length < MAX_EDGES; i += 2) {
-      const p1 = brainCoords[i];
-      let nearestDist = 0.36;
-      let nearestIdx = -1;
-      for (let j = i + 1; j < Math.min(i + 45, NODE_COUNT); j++) {
-        const p2 = brainCoords[j];
-        if (p1.side !== p2.side && Math.abs(p1.x) > 0.22) continue;
-        const d = Math.hypot(p1.x - p2.x, p1.y - p2.y, p1.z - p2.z);
-        if (d > 0.08 && d < nearestDist) {
-          nearestDist = d;
-          nearestIdx = j;
+    // 2. Generate Synaptic Connectome Axon Lines
+    const lineCoords = [];
+    const edges = [];
+    const maxDist2 = 0.24 * 0.24;
+    const minDist2 = 0.04 * 0.04;
+
+    for (let i = 0; i < NODE_COUNT; i++) {
+      let connections = 0;
+      const p1 = baseCoords[i];
+      for (let j = i + 1; j < Math.min(i + 38, NODE_COUNT); j++) {
+        const p2 = baseCoords[j];
+        if (p1.side !== p2.side && Math.abs(p1.x) > 0.18) continue; // separate hemispheres
+        const dx = p1.x - p2.x, dy = p1.y - p2.y, dz = p1.z - p2.z;
+        const d2 = dx * dx + dy * dy + dz * dz;
+        if (d2 >= minDist2 && d2 <= maxDist2) {
+          lineCoords.push(p1.x, p1.y, p1.z, p2.x, p2.y, p2.z);
+          edges.push({ p1, p2 });
+          connections++;
+          if (connections >= 3) break;
         }
       }
-      if (nearestIdx !== -1) {
-        edgeIndices.push(i, nearestIdx);
-        edgeList.push({ idx1: i, idx2: nearestIdx, p1: brainCoords[i], p2: brainCoords[nearestIdx] });
-      }
     }
 
-    const edgePositions = new Float32Array(edgeIndices.length * 3);
-    const edgeColors = new Float32Array(edgeIndices.length * 3);
-    for (let k = 0; k < edgeIndices.length; k++) {
-      const pt = brainCoords[edgeIndices[k]];
-      edgePositions[k * 3] = pt.x;
-      edgePositions[k * 3 + 1] = pt.y;
-      edgePositions[k * 3 + 2] = pt.z;
-      // Bioluminescent teal & coral axon fibers
-      if (k % 2 === 0) {
-        edgeColors[k * 3] = 0.0; edgeColors[k * 3 + 1] = 0.9; edgeColors[k * 3 + 2] = 0.95; // Teal
-      } else {
-        edgeColors[k * 3] = 1.0; edgeColors[k * 3 + 1] = 0.42; edgeColors[k * 3 + 2] = 0.45; // Coral
-      }
-    }
     const lineGeometry = new T.BufferGeometry();
-    lineGeometry.setAttribute('position', new T.BufferAttribute(edgePositions, 3));
-    lineGeometry.setAttribute('color', new T.BufferAttribute(edgeColors, 3));
-
+    lineGeometry.setAttribute('position', new T.BufferAttribute(new Float32Array(lineCoords), 3));
     const lineMaterial = new T.LineBasicMaterial({
-      vertexColors: true,
+      color: 0xF472B6, // pink axon lines
       transparent: true,
-      opacity: 0.0,
+      opacity: 0.26,
       blending: T.AdditiveBlending,
       depthWrite: false
     });
     const axonLines = new T.LineSegments(lineGeometry, lineMaterial);
-    worldGroup.add(axonLines);
+    brainGroup.add(axonLines);
 
-    // Action potential synaptic traveling photons
-    const PULSE_COUNT = 120;
+    // 3. Firing Synaptic Action Potentials (Glowing moving impulses)
+    const PULSE_COUNT = 65;
     const pulsePositions = new Float32Array(PULSE_COUNT * 3);
-    const pulseColors = new Float32Array(PULSE_COUNT * 3);
-    const pulseData = [];
+    const pulses = [];
     for (let i = 0; i < PULSE_COUNT; i++) {
-      const edge = edgeList[Math.floor(Math.random() * edgeList.length)] || { p1: {x:0,y:0,z:0}, p2: {x:0,y:0,z:0} };
-      pulseData.push({
+      const edge = edges[Math.floor(Math.random() * edges.length)] || { p1: {x:0,y:0,z:0}, p2: {x:0,y:0,z:0} };
+      pulses.push({
         edge,
         progress: Math.random(),
-        speed: 0.009 + Math.random() * 0.018
+        speed: 0.006 + Math.random() * 0.012
       });
-      pulsePositions[i * 3] = edge.p1.x;
-      pulsePositions[i * 3 + 1] = edge.p1.y;
-      pulsePositions[i * 3 + 2] = edge.p1.z;
-      pulseColors[i * 3] = 1.0; pulseColors[i * 3 + 1] = 0.95; pulseColors[i * 3 + 2] = 1.0;
     }
+
     const pulseGeometry = new T.BufferGeometry();
     pulseGeometry.setAttribute('position', new T.BufferAttribute(pulsePositions, 3));
-    pulseGeometry.setAttribute('color', new T.BufferAttribute(pulseColors, 3));
     const pulseMaterial = new T.PointsMaterial({
-      size: 0.22,
-      map: mistTexture,
-      vertexColors: true,
+      size: 0.24,
+      map: glowTex,
+      color: 0xFFF1F2, // brilliant white-pink spark
       transparent: true,
-      opacity: 0.0,
+      opacity: 0.98,
       blending: T.AdditiveBlending,
       depthWrite: false
     });
     const pulsePoints = new T.Points(pulseGeometry, pulseMaterial);
-    worldGroup.add(pulsePoints);
+    brainGroup.add(pulsePoints);
 
-    // Interactive Visitor Controls: Drag, Orbit, Pointer Energy
-    let isDragging = false;
-    let prevMouseX = 0, prevMouseY = 0;
-    let velX = 0, velY = 0;
-    let targetRotY = 0.3, targetRotX = 0.15;
-    let cursorX = 0, cursorY = 0;
-    let livingEnergy = 0.0;
-    let shockwaveRadius = -1.0;
+    // 4. Volumetric Hemisphere Inner Aura (Left & Right translucent glow)
+    const innerGeo = new T.SphereGeometry(0.72, 28, 20);
+    const innerMat = new T.MeshBasicMaterial({
+      color: 0xFB7185,
+      transparent: true,
+      opacity: 0.065,
+      wireframe: true,
+      blending: T.AdditiveBlending,
+      depthWrite: false
+    });
+    const leftHemi = new T.Mesh(innerGeo, innerMat);
+    leftHemi.position.set(-0.52, 0.04, 0);
+    leftHemi.scale.set(0.72, 0.88, 1.18);
+    const rightHemi = new T.Mesh(innerGeo, innerMat);
+    rightHemi.position.set(0.52, 0.04, 0);
+    rightHemi.scale.set(0.72, 0.88, 1.18);
+    brainGroup.add(leftHemi, rightHemi);
 
-    const interactionTarget = document.querySelector('header.h') || canvas;
-
-    function onPointerDown(e) {
-      isDragging = true;
-      prevMouseX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
-      prevMouseY = e.clientY || (e.touches && e.touches[0].clientY) || 0;
-      livingEnergy = 1.0;
-      shockwaveRadius = 0.0; // Trigger interactive shockwave
+    // 5. Ambient Floating Neural Particle Field
+    const AMBIENT_COUNT = 75;
+    const ambPositions = new Float32Array(AMBIENT_COUNT * 3);
+    const ambData = [];
+    for (let i = 0; i < AMBIENT_COUNT; i++) {
+      const r = 1.6 + Math.random() * 2.2;
+      const th = Math.random() * Math.PI * 2;
+      const ph = (Math.random() - 0.5) * Math.PI;
+      const px = r * Math.cos(th) * Math.cos(ph);
+      const py = r * Math.sin(ph);
+      const pz = r * Math.sin(th) * Math.cos(ph);
+      ambPositions[i * 3] = px;
+      ambPositions[i * 3 + 1] = py;
+      ambPositions[i * 3 + 2] = pz;
+      ambData.push({ px, py, pz, speed: 0.2 + Math.random() * 0.4, phase: Math.random() * Math.PI * 2 });
     }
+    const ambGeometry = new T.BufferGeometry();
+    ambGeometry.setAttribute('position', new T.BufferAttribute(ambPositions, 3));
+    const ambMaterial = new T.PointsMaterial({
+      size: 0.16,
+      map: glowTex,
+      color: 0xFBCFE8, // soft light pink dust
+      transparent: true,
+      opacity: 0.65,
+      blending: T.AdditiveBlending,
+      depthWrite: false
+    });
+    const ambPoints = new T.Points(ambGeometry, ambMaterial);
+    brainGroup.add(ambPoints);
 
-    function onPointerMove(e) {
-      const clientX = e.clientX || (e.touches && e.touches[0].clientX) || 0;
-      const clientY = e.clientY || (e.touches && e.touches[0].clientY) || 0;
+    // 6. Lights for depth and illumination
+    sc.add(new T.AmbientLight(0xFFE4E6, 0.85));
+    const pinkKey = new T.DirectionalLight(0xF472B6, 1.5);
+    pinkKey.position.set(3, 4, 5);
+    sc.add(pinkKey);
+    const rosePoint = new T.PointLight(0xFDA4AF, 1.4, 25);
+    rosePoint.position.set(-4, -2, 4);
+    sc.add(rosePoint);
+    const blushRim = new T.PointLight(0xFFB6C1, 1.2, 20);
+    blushRim.position.set(0, 5, -4);
+    sc.add(blushRim);
 
-      cursorX = (clientX / innerWidth - 0.5) * 2;
-      cursorY = (clientY / innerHeight - 0.5) * 2;
+    // Resize handling
+    const rs = () => {
+      Rn.setSize(innerWidth, innerHeight, false);
+      cam.aspect = innerWidth / innerHeight;
+      cam.updateProjectionMatrix();
+    };
+    rs();
+    addEventListener('resize', rs, { passive: true });
 
-      livingEnergy = Math.min(1.0, livingEnergy + 0.08); // Energizes living interface on move
+    // Interactive cursor parallax
+    let mx = 0, my = 0;
+    addEventListener('pointermove', e => {
+      mx = e.clientX / innerWidth - 0.5;
+      my = e.clientY / innerHeight - 0.5;
+    }, { passive: true });
 
-      if (isDragging) {
-        const dx = clientX - prevMouseX;
-        const dy = clientY - prevMouseY;
-        velY = dx * 0.005;
-        velX = dy * 0.005;
-        targetRotY += velY;
-        targetRotX += velX;
-        prevMouseX = clientX;
-        prevMouseY = clientY;
-      }
-    }
-
-    function onPointerUp() {
-      isDragging = false;
-    }
-
-    interactionTarget.addEventListener('pointerdown', onPointerDown, { passive: true });
-    addEventListener('pointermove', onPointerMove, { passive: true });
-    addEventListener('pointerup', onPointerUp, { passive: true });
-    addEventListener('pointercancel', onPointerUp, { passive: true });
-
-    interactionTarget.addEventListener('touchstart', onPointerDown, { passive: true });
-    addEventListener('touchmove', onPointerMove, { passive: true });
-    addEventListener('touchend', onPointerUp, { passive: true });
-
-    // Responsive Resize
-    function handleResize() {
-      renderer.setSize(innerWidth, innerHeight, false);
-      camera.aspect = innerWidth / innerHeight;
-      camera.updateProjectionMatrix();
-    }
-    handleResize();
-    addEventListener('resize', handleResize, { passive: true });
-
+    // Visibility observer to avoid burning CPU when offscreen
     let isVisible = true;
-    let animId = null;
-    const heroElem = document.querySelector('header.h') || document.body;
+    const heroHeader = document.querySelector('header.h') || document.body;
     new IntersectionObserver(entries => {
       isVisible = entries[0].isIntersecting;
-      if (isVisible && !animId) animId = requestAnimationFrame(renderLoop);
-    }, { threshold: 0.05 }).observe(heroElem);
+      if (isVisible && !reqId) reqId = requestAnimationFrame(animateLoop);
+    }, { threshold: 0.05 }).observe(heroHeader);
 
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
-        if (animId) { cancelAnimationFrame(animId); animId = null; }
-      } else if (isVisible && !animId) {
-        animId = requestAnimationFrame(renderLoop);
+        if (reqId) { cancelAnimationFrame(reqId); reqId = null; }
+      } else if (isVisible && !reqId) {
+        reqId = requestAnimationFrame(animateLoop);
       }
     });
 
-    canvas.classList.add('on');
-    const startTime = performance.now();
-    let currentX = innerWidth > 900 ? 0.38 : 0;
+    c.classList.add('on');
+    const t0 = performance.now();
+    let curX = innerWidth > 900 ? 0.35 : 0;
+    let reqId = null;
 
-    // Hermite Smoothstep Easing
-    function smoothstep(min, max, value) {
-      const x = Math.max(0, Math.min(1, (value - min) / (max - min)));
-      return x * x * (3 - 2 * x);
-    }
-
-    function renderLoop() {
+    function animateLoop() {
       if (document.hidden || !isVisible) {
-        animId = null;
+        reqId = null;
         return;
       }
-      animId = requestAnimationFrame(renderLoop);
+      reqId = requestAnimationFrame(animateLoop);
 
-      const elapsed = (performance.now() - startTime) * 0.001;
-      const t = RM ? 0 : elapsed;
+      const t = RM ? 0 : (performance.now() - t0) * 0.001;
 
-      // Total Morphing Cycle = 21 seconds:
-      // 0.0s -  5.0s : Phase 1 - Breathing Orb of teal & coral mist
-      // 5.0s -  8.0s : Transition - Orb blows open outward into spiral galaxy
-      // 8.0s - 12.0s : Phase 2 - Swirling Spiral Galaxy
-      // 12.0s - 15.0s : Transition - Galaxy gathers itself into thinking brain
-      // 15.0s - 19.0s : Phase 3 - Luminous Thinking Brain with neural action potentials
-      // 19.0s - 21.0s : Transition - Dissolves back into the breathing orb
-      const CYCLE_DURATION = 21.0;
-      const cycleTime = t % CYCLE_DURATION;
-
-      // Morph Weights:
-      // wOrb: 1 (orb) -> 0
-      // wGalaxy: 0 -> 1 -> 0
-      // wBrain: 0 -> 1 -> 0
-      let wOrb = 0, wGalaxy = 0, wBrain = 0;
-
-      if (cycleTime < 5.0) {
-        // Pure Orb
-        wOrb = 1.0;
-      } else if (cycleTime < 8.0) {
-        // Orb blows open into Galaxy
-        const p = smoothstep(5.0, 8.0, cycleTime);
-        wOrb = 1.0 - p;
-        wGalaxy = p;
-      } else if (cycleTime < 12.0) {
-        // Pure Galaxy
-        wGalaxy = 1.0;
-      } else if (cycleTime < 15.0) {
-        // Galaxy gathers itself into Brain
-        const p = smoothstep(12.0, 15.0, cycleTime);
-        wGalaxy = 1.0 - p;
-        wBrain = p;
-      } else if (cycleTime < 19.0) {
-        // Pure Brain
-        wBrain = 1.0;
-      } else {
-        // Brain dissolves back into Orb
-        const p = smoothstep(19.0, 21.0, cycleTime);
-        wBrain = 1.0 - p;
-        wOrb = p;
-      }
-
-      // Responsive framing
+      // Base scale: covers the background behind the hero heading
       const isDesktop = innerWidth > 900;
-      const baseScale = isDesktop ? 2.3 : 1.6;
-      const targetPosX = isDesktop ? 0.38 : 0;
-      currentX += (targetPosX - currentX) * 0.05;
+      const targetBaseScale = isDesktop ? 2.4 : 1.7;
+      const targetX = isDesktop ? (tx !== 0 ? tx * 0.25 + 0.35 : 0.35) : 0;
+      curX += (targetX - curX) * 0.05;
 
-      // Breathing rhythm of the mist orb
-      const orbBreath = 1.0 + Math.sin(t * 1.8) * 0.09 + Math.sin(t * 3.6) * 0.04;
+      // Breathing rhythm: gentle expansion and contraction of living brain
+      const breath = 1.0 + Math.sin(t * 1.6) * 0.022 + Math.sin(t * 3.4) * 0.01;
+      brainGroup.scale.setScalar(targetBaseScale * breath);
 
-      // Shockwave propagation
-      if (shockwaveRadius >= 0) {
-        shockwaveRadius += 0.08;
-        if (shockwaveRadius > 6.0) shockwaveRadius = -1.0;
-      }
+      // Position: centered behind "Advancing connected care..."
+      const scrollDrift = (window.scrollY || 0) * 0.0008;
+      brainGroup.position.set(curX, 0.12 - scrollDrift, 0);
 
-      // Living energy decay
-      livingEnergy *= 0.97;
+      // Organic rotation & cursor tilt
+      brainGroup.rotation.y = t * 0.16 + (mx * 0.45);
+      brainGroup.rotation.x = 0.22 + Math.sin(t * 0.3) * 0.06 - (my * 0.35);
+      brainGroup.rotation.z = Math.sin(t * 0.2) * 0.035;
 
-      // Galaxy spin offset
-      const galaxySpin = t * 0.45;
-
-      // Update particle positions across morph targets
-      const posArr = particles.geometry.attributes.position.array;
-      for (let i = 0; i < NODE_COUNT; i++) {
-        const i3 = i * 3;
-        const orb = orbCoords[i];
-        const gal = galaxyCoords[i];
-        const brn = brainCoords[i];
-
-        // 1. Orb with breathing mist
-        const ox = orb.x * orbBreath;
-        const oy = orb.y * orbBreath;
-        const oz = orb.z * orbBreath;
-
-        // 2. Galaxy with spiral spin
-        const cosG = Math.cos(galaxySpin);
-        const sinG = Math.sin(galaxySpin);
-        const gx = gal.x * cosG - gal.z * sinG;
-        const gz = gal.x * sinG + gal.z * cosG;
-        const gy = gal.y + Math.sin(t * 1.5 + gal.x) * 0.08;
-
-        // 3. Brain with organic heartbeat pulsation
-        const brainPulse = 1.0 + Math.sin(t * 2.8) * 0.02;
-        const bx = brn.x * brainPulse;
-        const by = brn.y * brainPulse;
-        const bz = brn.z * brainPulse;
-
-        // Blended Position
-        let targetX = ox * wOrb + gx * wGalaxy + bx * wBrain;
-        let targetY = oy * wOrb + gy * wGalaxy + by * wBrain;
-        let targetZ = oz * wOrb + gz * wGalaxy + bz * wBrain;
-
-        // "Answers every move you make": Interactive cursor electromagnetic ripple
-        const dx = targetX - cursorX * 2.2;
-        const dy = targetY - (-cursorY * 1.8);
-        const distToCursor = Math.hypot(dx, dy);
-        if (distToCursor < 1.6) {
-          const force = (1.6 - distToCursor) * 0.22 * (0.8 + livingEnergy * 0.8);
-          targetX += (dx / (distToCursor || 1)) * force;
-          targetY += (dy / (distToCursor || 1)) * force;
-          targetZ += force * 0.5;
+      // Update firing action potential pulses
+      const pulsePos = pulsePoints.geometry.attributes.position.array;
+      for (let i = 0; i < PULSE_COUNT; i++) {
+        const p = pulses[i];
+        p.progress += p.speed;
+        if (p.progress >= 1.0) {
+          p.progress = 0;
+          p.edge = edges[Math.floor(Math.random() * edges.length)] || p.edge;
         }
-
-        // Shockwave ripple
-        if (shockwaveRadius >= 0) {
-          const distFromCenter = Math.hypot(targetX, targetY, targetZ);
-          const diff = Math.abs(distFromCenter - shockwaveRadius);
-          if (diff < 0.6) {
-            const waveForce = (0.6 - diff) * 0.25;
-            targetX += (targetX / (distFromCenter || 1)) * waveForce;
-            targetY += (targetY / (distFromCenter || 1)) * waveForce;
-            targetZ += (targetZ / (distFromCenter || 1)) * waveForce;
-          }
-        }
-
-        posArr[i3] = targetX;
-        posArr[i3 + 1] = targetY;
-        posArr[i3 + 2] = targetZ;
+        const p1 = p.edge.p1, p2 = p.edge.p2;
+        const prog = p.progress;
+        pulsePos[i * 3] = p1.x + (p2.x - p1.x) * prog;
+        pulsePos[i * 3 + 1] = p1.y + (p2.y - p1.y) * prog;
+        pulsePos[i * 3 + 2] = p1.z + (p2.z - p1.z) * prog;
       }
-      particles.geometry.attributes.position.needsUpdate = true;
+      pulsePoints.geometry.attributes.position.needsUpdate = true;
 
-      // Axon lines fade in during Brain phase
-      const lineOpacity = Math.max(0, (wBrain - 0.2) / 0.8) * 0.28;
-      lineMaterial.opacity = lineOpacity;
-      if (lineOpacity > 0.01) {
-        const edgePosArr = axonLines.geometry.attributes.position.array;
-        for (let k = 0; k < edgeIndices.length; k++) {
-          const ptIdx = edgeIndices[k];
-          edgePosArr[k * 3] = posArr[ptIdx * 3];
-          edgePosArr[k * 3 + 1] = posArr[ptIdx * 3 + 1];
-          edgePosArr[k * 3 + 2] = posArr[ptIdx * 3 + 2];
-        }
-        axonLines.geometry.attributes.position.needsUpdate = true;
+      // Subtle ambient particle movement
+      const ambPos = ambPoints.geometry.attributes.position.array;
+      for (let i = 0; i < AMBIENT_COUNT; i++) {
+        const a = ambData[i];
+        ambPos[i * 3 + 1] = a.py + Math.sin(t * a.speed + a.phase) * 0.12;
       }
+      ambPoints.geometry.attributes.position.needsUpdate = true;
 
-      // Action potential impulses in Brain phase
-      const pulseOpacity = Math.max(0, (wBrain - 0.3) / 0.7) * 1.0;
-      pulseMaterial.opacity = pulseOpacity;
-      if (pulseOpacity > 0.01) {
-        const pPos = pulsePoints.geometry.attributes.position.array;
-        for (let i = 0; i < PULSE_COUNT; i++) {
-          const p = pulseData[i];
-          p.progress += p.speed * (1.0 + livingEnergy * 2.0);
-          if (p.progress >= 1.0) {
-            p.progress = 0;
-            p.edge = edgeList[Math.floor(Math.random() * edgeList.length)] || p.edge;
-          }
-          const pt1Idx = p.edge.idx1;
-          const pt2Idx = p.edge.idx2;
-          const pr = p.progress;
-          pPos[i * 3] = posArr[pt1Idx * 3] + (posArr[pt2Idx * 3] - posArr[pt1Idx * 3]) * pr;
-          pPos[i * 3 + 1] = posArr[pt1Idx * 3 + 1] + (posArr[pt2Idx * 3 + 1] - posArr[pt1Idx * 3 + 1]) * pr;
-          pPos[i * 3 + 2] = posArr[pt1Idx * 3 + 2] + (posArr[pt2Idx * 3 + 2] - posArr[pt1Idx * 3 + 2]) * pr;
-        }
-        pulsePoints.geometry.attributes.position.needsUpdate = true;
-      }
-
-      // Parallax scroll & natural floating position
-      const scrollDrift = (window.scrollY || 0) * 0.0007;
-      worldGroup.position.set(currentX, 0.1 - scrollDrift, 0);
-      worldGroup.scale.setScalar(baseScale);
-
-      // Inertia & Continuous Orbit
-      if (!isDragging) {
-        velX *= 0.92;
-        velY *= 0.92;
-        targetRotY += 0.0028 + velY; // gentle cosmic spin
-        targetRotX += velX;
-      }
-
-      // Fluid tilt towards cursor
-      const tiltX = targetRotX - (cursorY * 0.22);
-      const tiltY = targetRotY + (cursorX * 0.32);
-      worldGroup.rotation.x += (tiltX - worldGroup.rotation.x) * 0.08;
-      worldGroup.rotation.y += (tiltY - worldGroup.rotation.y) * 0.08;
-      worldGroup.rotation.z = Math.sin(t * 0.35) * 0.04;
-
-      renderer.render(scene, camera);
+      Rn.render(sc, cam);
     }
 
-    animId = requestAnimationFrame(renderLoop);
-  } catch (err) {
-    console.warn('3D Living Interface initialization error:', err);
+    reqId = requestAnimationFrame(animateLoop);
+  } catch(e) {
+    console.warn('3D Brain initialization error:', e);
   }
 })();
+
 </script><script src="assets/js/chat-widget.js" async></script>
 
 <script>
